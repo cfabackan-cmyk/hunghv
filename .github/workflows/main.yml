@@ -12,7 +12,7 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
-      - name: Unzip & Locate Android Project
+      - name: Unzip & Configure Maven Mirror
         id: prep
         run: |
           set -e
@@ -28,11 +28,32 @@ jobs:
           fi
           if [ -z "$APP_GRADLE" ]; then
             echo "KHONG TIM THAY app/build.gradle.kts!"
-            ls -la
             exit 1
           fi
           PROJ_DIR=$(dirname "$(dirname "$APP_GRADLE")")
           echo "Found Android project at: $PROJ_DIR"
+          cat << 'EOF' > "$PROJ_DIR/settings.gradle.kts"
+          pluginManagement {
+              repositories {
+                  google()
+                  maven { url = uri("https://maven-central.storage-download.googleapis.com/maven2") }
+                  mavenCentral()
+                  gradlePluginPortal()
+              }
+          }
+          dependencyResolutionManagement {
+              repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+              repositories {
+                  google()
+                  maven { url = uri("https://maven-central.storage-download.googleapis.com/maven2") }
+                  mavenCentral()
+                  maven { url = uri("https://jitpack.io") }
+              }
+          }
+
+          rootProject.name = "AutoDubStudioStandaloneS24"
+          include(":app")
+          EOF
           echo "proj_dir=$PROJ_DIR" >> "$GITHUB_OUTPUT"
 
       - name: Set up JDK 17
@@ -48,7 +69,16 @@ jobs:
 
       - name: Build Standalone ARM64 APK
         working-directory: ${{ steps.prep.outputs.proj_dir }}
-        run: gradle :app:assembleDebug --no-daemon
+        run: |
+          for i in 1 2 3; do
+            echo "Build attempt $i/3..."
+            if gradle :app:assembleDebug --no-daemon --max-workers=2; then
+              exit 0
+            fi
+            echo "Attempt $i failed, waiting 20s before retry..."
+            sleep 20
+          done
+          exit 1
 
       - name: Prepare APK artifact
         working-directory: ${{ steps.prep.outputs.proj_dir }}
