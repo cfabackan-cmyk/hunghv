@@ -1,0 +1,24 @@
+======================================================================
+  AUTODUB STUDIO S24 ULTRA - BAN APK DOC LAP 100% TREN DIEN THOAI
+  (Khong can may tinh PC chay nen | Khong can Termux | Cai truc tiep file .APK!)
+======================================================================
+
+TINH NANG CHAY TRUC TIEP NGAY TREN SAMSUNG GALAXY S24 ULTRA:
+1. Tab 1 (Nguon): Tai truc tiep YouTube / Bilibili / Douyin bang yt-dlp ARM64 tich hop san
+   trong APK (+ Bilibili Direct API + Douyin khong logo), tu danh so 01_Ten video goc.mp4.
+2. Tab 2 (Boc Sub): Boc Sub sieu toc 200x bang Groq Whisper Large-v3-Turbo (tu cat doan 25p).
+3. Tab 3 (Dich AI): 5 API Key Groq tu xoay vong + tu doi Model khi het TPD + 7 bo quy tac the loai
+   + goi dau 3 cau + hau kiem diet sach Pinyin/ngoai ngu.
+4. Tab 4 (Long Tieng): Edge-TTS Neural (Nam Minh / Hoai My) + du phong tu dong sang Android Offline TTS
+   + khop moc SRT 1-1 + ghep am thanh giam giong goc (-c:v copy).
+5. Tab 5 (CapCut): Ve / keo tha vung che mo truc tiep bang tay hoac but S Pen ngay tren man hinh,
+   Logo Mask + Auto-Fit + Co Logo 2-60%, Ho so Kenh, xuat bang Snapdragon 8 Gen 3 h264_mediacodec
+   ra thang Download/AutoDubStudio (hien ngay trong Bo suu tap) va tu dong xoa file trung gian!
+
+CACH XUAT FILE .APK MIEN PHI TRONG 3 PHUT (KHONG CAN ANDROID STUDIO):
+1. Dang nhap https://github.com -> tao 1 kho Private moi (vd: autodub-s24-standalone).
+2. Giai nen file ZIP nay (nho bat Hien thu muc an de thay thu muc '.github').
+3. Tai toan bo thu muc & tep (.github, app, gradle, build.gradle.kts, settings.gradle.kts, gradle.properties)
+   len kho GitHub do -> bam Commit changes.
+4. Sang tab 'Actions' -> cho ~3 phut hien tich xanh -> vao muc 'Artifacts' tai
+   'AutoDubStudio-S24Ultra-Standalone-v1.0-APK' -> giai nen lay file .APK -> cai tren Samsung S24 Ultra!
